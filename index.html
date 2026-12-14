@@ -306,6 +306,18 @@ body.open .ctl{opacity:1;pointer-events:auto}
   .cc{font-size:26px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .pop{opacity:1;transform:none}}
+
+/* big link to the portfolio */
+.pf{flex:1 1 100%;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;text-decoration:none;
+  background:linear-gradient(135deg,#d6ff4d,#b4e62a);color:var(--lime-ink);box-shadow:0 18px 50px -16px rgba(200,244,58,.75);transition:transform .25s var(--ease)}
+.pf:hover{transform:translateY(-2px)}
+.pf:active{transform:scale(.98)}
+.pf .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(20,26,3,.12)}
+.pf .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pf b{display:block;font-family:"Inter Tight",sans-serif;font-weight:900;font-size:22px;line-height:1.05;letter-spacing:-.02em}
+.pf small{display:block;font-size:14px;font-weight:600;opacity:.75;margin-top:3px}
+.pf .ar{margin-left:auto;font-size:26px;font-weight:900}
+.pf.in-more{align-self:stretch;margin-top:6px}
 </style>
 </head>
 <body class="grain">
@@ -425,6 +437,7 @@ body.open .ctl{opacity:1;pointer-events:auto}
   <div class="msg pop" data-step>If you like it, I'll make more, and you pay what you think is fair. If not, that's totally fine. Keep it.</div>
 
   <div class="quick pop" data-step>
+    <a class="pf" href="https://arturleto.github.io/portfolio/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l4.5 2.5-4.5 2.5z"/></svg></span><span><b>See my work</b><small>Videos and websites I've made</small></span><span class="ar">→</span></a>
     <a class="q main" href="mailto:artur.leto.creator@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Email me</a>
     <button class="q" id="ask" type="button">What else can you do?</button>
     <a class="addr small" href="mailto:artur.leto.creator@gmail.com">artur.leto.creator@gmail.com</a>
@@ -465,6 +478,8 @@ body.open .ctl{opacity:1;pointer-events:auto}
   </div>
   <div class="msg pop" data-more>I like to show the result first. It just feels more honest to me.</div>
   <div class="msg pop" data-more>I use AI tools, but every piece goes through my own eyes before it reaches you.</div>
+
+  <div class="pf-wrap pop" data-more style="align-self:stretch;display:flex"><a class="pf in-more" href="https://arturleto.github.io/portfolio/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l4.5 2.5-4.5 2.5z"/></svg></span><span><b>See my work</b><small>Videos and websites I've made</small></span><span class="ar">→</span></a></div>
 
   <div class="card contact pop" data-more id="contact">
     <h2>Got a question? <em>Just write.</em></h2>
@@ -565,7 +580,7 @@ function ask(scroll){
   if(scroll){ const y=m[0].getBoundingClientRect().top+scrollY-90; window.__lenis?window.__lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:'smooth'}) }
   setTimeout(()=>show(m[1]),350);
   setTimeout(()=>{ m[1].remove(); show(m[2]) },1300);
-  [m[3],m[4],m[5],m[6]].forEach((el,i)=>setTimeout(()=>show(el),1900+i*550));
+  m.slice(3).forEach((el,i)=>setTimeout(()=>show(el),1900+i*550));
 }
 $('#ask').addEventListener('click',()=>ask(true));
 if('IntersectionObserver' in window){
