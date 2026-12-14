@@ -306,6 +306,31 @@ body.open .ctl{opacity:1;pointer-events:auto}
   .cc{font-size:26px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .pop{opacity:1;transform:none}}
+
+/* my work (portfolio inside the page) */
+.work{padding-top:6px}
+.wk-h{align-self:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin:4px 0 2px}
+.reels{align-self:stretch;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:0 -12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
+.reels::-webkit-scrollbar{display:none}
+.rl{flex:0 0 46%;max-width:220px;scroll-snap-align:start;margin:0}
+.rl .fr{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#15171c;border:1px solid var(--in-line)}
+.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rl .pl{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));transition:opacity .3s}
+.rl .pl span{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:13px}
+.rl .pl svg{width:12px;height:12px;fill:currentColor}
+.rl.on .pl{opacity:0}
+.rl .lg{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
+.rl figcaption{padding:8px 2px 0}
+.rl h3{font-size:14.5px;line-height:1.25;font-weight:800}
+.rl p{font-size:13px;line-height:1.35;color:var(--muted);margin-top:2px}
+.sites{align-self:stretch;display:grid;gap:10px}
+.st-c{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:10px;border-radius:18px;background:var(--in);border:1px solid var(--in-line);text-decoration:none}
+.st-c img{width:96px;height:64px;object-fit:cover;object-position:top;border-radius:10px;display:block}
+.st-c h3{font-size:15px;line-height:1.25;font-weight:800}
+.st-c p{font-size:13px;line-height:1.35;color:var(--muted);margin-top:2px}
+.st-c em{font-style:normal;color:var(--lime);font-weight:800;font-size:13px}
+.all{align-self:center;margin-top:6px}
+@media (min-width:900px){.rl{flex-basis:200px}}
 </style>
 </head>
 <body class="grain">
@@ -426,10 +451,37 @@ body.open .ctl{opacity:1;pointer-events:auto}
 
   <div class="quick pop" data-step>
     <a class="q main" href="mailto:artur.leto.creator@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Email me</a>
+    <a class="q" href="#work">See my work</a>
     <button class="q" id="ask" type="button">What else can you do?</button>
     <a class="addr small" href="mailto:artur.leto.creator@gmail.com">artur.leto.creator@gmail.com</a>
   </div>
 </main>
+
+<section class="chat work" id="work">
+  <span class="wk-h">My work</span>
+  <div class="msg">Here are a few things I've made. Tap a video to play it with sound.</div>
+  <div class="reels">
+    <figure class="rl"><div class="fr"><span class="lg">EN</span><video src="https://arturleto.github.io/portfolio/v/gift_reel.mp4" poster="https://arturleto.github.io/portfolio/v/gift_reel.jpg" playsinline preload="none"></video><button class="pl" type="button" aria-label="Play: Gift card ad"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>40 s</span></button></div>
+     <figcaption><h3>Gift card ad</h3><p>For a fashion boutique. Shots made with AI.</p></figcaption></figure>
+    <figure class="rl"><div class="fr"><span class="lg">EN</span><video src="https://arturleto.github.io/portfolio/v/ms_wild.mp4" poster="https://arturleto.github.io/portfolio/v/ms_wild.jpg" playsinline preload="none"></video><button class="pl" type="button" aria-label="Play: “In the Wild”"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>44 s</span></button></div>
+     <figcaption><h3>“In the Wild”</h3><p>Boutique shoppers seen as a wildlife documentary.</p></figcaption></figure>
+    <figure class="rl"><div class="fr"><span class="lg">EN</span><video src="https://arturleto.github.io/portfolio/v/ms_1958.mp4" poster="https://arturleto.github.io/portfolio/v/ms_1958.jpg" playsinline preload="none"></video><button class="pl" type="button" aria-label="Play: “Instructions, 1958”"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>54 s</span></button></div>
+     <figcaption><h3>“Instructions, 1958”</h3><p>Tips for a visitor in the style of an old newsreel.</p></figcaption></figure>
+    <figure class="rl"><div class="fr"><span class="lg">EN</span><video src="https://arturleto.github.io/portfolio/v/ms_mirror.mp4" poster="https://arturleto.github.io/portfolio/v/ms_mirror.jpg" playsinline preload="none"></video><button class="pl" type="button" aria-label="Play: “The Mirror”"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>38 s</span></button></div>
+     <figcaption><h3>“The Mirror”</h3><p>Trying on a dress as a telenovela episode.</p></figcaption></figure>
+    <figure class="rl"><div class="fr"><span class="lg">RU</span><video src="https://arturleto.github.io/portfolio/v/monk_fire.mp4" poster="https://arturleto.github.io/portfolio/v/monk_fire.jpg" playsinline preload="none"></video><button class="pl" type="button" aria-label="Play: “The Campfire”"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>21 s</span></button></div>
+     <figcaption><h3>“The Campfire”</h3><p>My own series with real voices. In Russian.</p></figcaption></figure>
+    <figure class="rl"><div class="fr"><span class="lg">RU</span><video src="https://arturleto.github.io/portfolio/v/monk_dacha.mp4" poster="https://arturleto.github.io/portfolio/v/monk_dacha.jpg" playsinline preload="none"></video><button class="pl" type="button" aria-label="Play: “The Country House”"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>30 s</span></button></div>
+     <figcaption><h3>“The Country House”</h3><p>Same trio, new episode. In Russian.</p></figcaption></figure>
+  </div>
+  <div class="msg">And a few websites:</div>
+  <div class="sites">
+    <a class="st-c" href="https://svezhiy-vzdoh.ru/" target="_blank" rel="noopener"><img src="https://arturleto.github.io/portfolio/img/vzdoh.jpg" alt="Svezhiy Vzdoh" loading="lazy"><div><h3>Svezhiy Vzdoh</h3><p>My own project: a website and blog about quitting smoking. In Russian.</p><em>Open →</em></div></a>
+    <a class="st-c" href="https://maison-sauvage.github.io/presentation/en/" target="_blank" rel="noopener"><img src="https://arturleto.github.io/portfolio/img/invest.jpg" alt="Investor presentation" loading="lazy"><div><h3>Investor presentation</h3><p>A fashion boutique in two minutes: numbers, terms, photos, video.</p><em>Open →</em></div></a>
+    <a class="st-c" href="https://maison-sauvage.github.io/gift/" target="_blank" rel="noopener"><img src="https://arturleto.github.io/portfolio/img/gift.jpg" alt="Gift card page" loading="lazy"><div><h3>Gift card page</h3><p>Where people choose and buy a gift card. Three languages.</p><em>Open →</em></div></a>
+  </div>
+  <a class="q all" href="https://arturleto.github.io/portfolio/" target="_blank" rel="noopener">See all my work →</a>
+</section>
 
 <section class="chat more" id="more" aria-live="polite">
   <div class="msg out pop r" data-more>What else can you do?</div>
@@ -816,6 +868,18 @@ if(window.gsap&&!reduce){
   gsap.from('.bar',{y:-30,opacity:0,duration:.8,ease:'power3.out',clearProps:'all'});
   gsap.from('.rowt',{opacity:0,duration:2,stagger:.2,ease:'power2.out'});
 }
+
+// my work: one video plays at a time, with sound; tap again to pause
+document.querySelectorAll('.rl').forEach(f=>{
+  const vd=f.querySelector('video');
+  f.querySelector('.fr').addEventListener('click',()=>{
+    if(vd.paused){ document.querySelectorAll('.rl video').forEach(o=>{ if(o!==vd){ o.pause(); o.closest('.rl').classList.remove('on') } });
+      const hv=document.getElementById('v'); if(hv&&!hv.muted){ hv.muted=true }
+      vd.muted=false; vd.play().catch(()=>{}); f.classList.add('on') }
+    else { vd.pause(); f.classList.remove('on') }
+  });
+  vd.addEventListener('ended',()=>f.classList.remove('on'));
+});
 </script>
 </body>
 </html>
